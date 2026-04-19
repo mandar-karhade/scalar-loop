@@ -3,6 +3,9 @@
 Deterministic autonomous iteration with harness integrity, precondition
 gating, and scope enforcement.
 
+Companion article is linked here [Companion Article (free) ](https://medium.com/ai-advances/i-applied-andrej-karpathys-auto-research-to-software-development-09a2369a3e4b).
+ 
+
 `scalar-loop` is a Python-core implementation of Karpathy's autoresearch
 pattern, generalized beyond ML. Unlike prompt-only autoresearch skills,
 the invariants that make autonomous iteration trustworthy are enforced
