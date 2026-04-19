@@ -59,22 +59,28 @@ what a run looks like before installing anything.
 
 ## Install
 
-```bash
-pip install scalar-loop
-```
-
-From source:
+scalar-loop is not on PyPI yet — install from source with
+[uv](https://github.com/astral-sh/uv):
 
 ```bash
 git clone https://github.com/mandar-karhade/scalar-loop
 cd scalar-loop
-pip install -e ".[dev]"
-pytest
+uv venv
+uv pip install -e ".[dev]"
+uv run pytest                # optional: confirm 52 tests pass
+```
+
+Activate the venv and confirm the CLI is on PATH:
+
+```bash
+source .venv/bin/activate
+scalar-loop version          # scalar-loop 0.1.0
 ```
 
 ## Quick start
 
-Create `scalar-loop.yaml` at your repo root:
+From a **different** repository — the one you actually want to optimize —
+create `scalar-loop.yaml` at its root:
 
 ```yaml
 goal: "Shrink the bundle below 200KB without breaking tests"
@@ -117,6 +123,20 @@ scalar-loop run       # run the loop
 Watch `.scalar-loop/results.tsv` fill up. When the run ends, the summary
 is in `.scalar-loop/summary.json` and the accepted commits are in your
 git log.
+
+## Using it from Claude Code
+
+scalar-loop ships a thin Claude Code plugin at [claude-plugin/](claude-plugin/)
+that adds a `/loop` slash command and a skill. The plugin is sugar —
+the CLI still does all the work. See [docs/claude-code.md](docs/claude-code.md)
+for setup and the conductor/worker flow.
+
+Short version: once the plugin is loaded and `scalar-loop` is on PATH,
+type `/loop` inside Claude Code from any repo that has a `scalar-loop.yaml`.
+The Claude session you're chatting with runs `scalar-loop check` and
+`scalar-loop run`, then reads `.scalar-loop/summary.json` and reports
+back. The actual per-iteration edits are made by a *separate* `claude -p`
+subprocess the loop invokes.
 
 ## Architecture
 

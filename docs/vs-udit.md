@@ -81,7 +81,8 @@ same aesthetic.
 ## Honest limitations of scalar-loop
 
 - More moving parts than a single SKILL.md. You need Python on PATH and
-  `pip install scalar-loop` done.
+  scalar-loop installed from source (not yet on PyPI): `git clone` +
+  `uv pip install -e .`.
 - The plugin is thin by design; if you want Claude to author the
   `scalar-loop.yaml` config for you, that's still a human-in-the-loop
   step (for good reason — the scope and harness choices are where the

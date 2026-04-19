@@ -28,7 +28,10 @@ Run the scalar-loop iteration engine against the current repository.
 
 Before running this command, ensure:
 
-- `scalar-loop` CLI is installed and on PATH (`pip install scalar-loop`).
+- `scalar-loop` CLI is installed and on PATH. See the main README for
+  install instructions — not yet on PyPI, install from source with
+  `git clone https://github.com/mandar-karhade/scalar-loop` then
+  `uv pip install -e .`.
 - A `scalar-loop.yaml` file exists at the repo root (or point to it via
   `--config`).
 - You are on a feature branch, not `main`/`master`/`trunk`/`production`.

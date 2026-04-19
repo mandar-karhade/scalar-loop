@@ -65,8 +65,10 @@ scalar-loop version
 ```
 
 If not present, tell the user:
-> You need to install scalar-loop first: `pip install scalar-loop` (or
-> `pip install -e .` if working from source).
+> You need to install scalar-loop first. It's not on PyPI yet — install
+> from source: `git clone https://github.com/mandar-karhade/scalar-loop`,
+> then `uv venv && uv pip install -e ".[dev]"` inside that repo, and make
+> sure the resulting `scalar-loop` binary is on your PATH.
 
 ### Step 2 — config
 
