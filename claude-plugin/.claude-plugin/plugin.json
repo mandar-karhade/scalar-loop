@@ -1,0 +1,11 @@
+{
+  "name": "scalar-loop",
+  "version": "0.1.0",
+  "description": "Deterministic autonomous iteration loop with harness integrity, precondition gating, and scope enforcement. Python-core; this plugin is a thin Claude Code front-end.",
+  "author": "Mandar Karhade",
+  "license": "MIT",
+  "homepage": "https://github.com/mandar-karhade/scalar-loop",
+  "requires": {
+    "cli": "scalar-loop"
+  }
+}
