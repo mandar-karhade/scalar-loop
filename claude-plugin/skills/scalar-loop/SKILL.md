@@ -173,4 +173,4 @@ the remaining gap requires a change scalar-loop's scope won't allow.
 - `docs/preconditions.md` — exhaustive list of what the gate checks
 - `docs/goodhart.md` — why harness integrity matters
 - `docs/vs-udit.md` — contrast with the existing uditgoenka/autoresearch skill
-- `examples/bundle-size/` — runnable demo
+- [mandar-karhade/test-case-tiny-js-bundle](https://github.com/mandar-karhade/test-case-tiny-js-bundle) — live demo repo with a frozen run history
