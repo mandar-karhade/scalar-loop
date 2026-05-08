@@ -86,6 +86,7 @@ class ResultsLog:
     # -----------------------------------------------------------------
 
     def _write_header(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open("w", encoding="utf-8", newline="") as f:
             w = csv.writer(f, delimiter="\t")
             w.writerow(_HEADER)
@@ -120,6 +121,7 @@ class ResultsLog:
 
     def append(self, rec: IterationRecord) -> None:
         self.records.append(rec)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open("a", encoding="utf-8", newline="") as f:
             w = csv.writer(f, delimiter="\t")
             w.writerow(rec.to_row())
